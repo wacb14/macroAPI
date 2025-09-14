@@ -1,0 +1,6 @@
+@macroAPI_HostAddress = http://localhost:5127
+
+GET {{macroAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
