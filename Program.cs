@@ -1,3 +1,10 @@
+using macroAPI.Models;
+using Microsoft.EntityFrameworkCore;
+
+var dbName = new ConfigurationBuilder().AddJsonFile("appsettings.Development.json").Build().GetSection("MacroDB")["dbName"];
+var user = new ConfigurationBuilder().AddJsonFile("appsettings.Development.json").Build().GetSection("MacroDB")["user"];
+var password = new ConfigurationBuilder().AddJsonFile("appsettings.Development.json").Build().GetSection("MacroDB")["password"];
+
 var builder = WebApplication.CreateBuilder(args);
 
 //-- Setting up swagger
@@ -16,6 +23,14 @@ builder.Services.AddCors(options =>
             .AllowCredentials();
         });
 });
+
+var connectionString = "server=localhost;database=" + dbName + ";user=" + user + ";password=" + password;
+builder.Services.AddDbContext<GeneralContext>(
+    DbContextOptions => DbContextOptions
+        .UseMySQL(connectionString)
+        .EnableSensitiveDataLogging()
+        .EnableDetailedErrors()
+);
 
 var app = builder.Build();
 
