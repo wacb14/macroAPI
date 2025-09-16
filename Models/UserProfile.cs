@@ -9,13 +9,13 @@ namespace macroAPI.Models
         public long IdUserProfile { get; set; }
 
         [ForeignKey("UserId")]
-        public required User User { get; set; }
+        public User User { get; set; }
         public long UserId { get; set; }
 
         public bool Gender { get; set; }
         public float Weight { get; set; }
         public float Height { get; set; }
-        public float BirthDate { get; set; }
+        public DateTime BirthDate { get; set; }
         public float ActivityLevel { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }

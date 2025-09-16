@@ -9,10 +9,10 @@ namespace macroAPI.Models
         public long IdFood { get; set; }
 
         [ForeignKey("IdUser")]
-        public required User User { get; set; }
+        public User User { get; set; }
         public long IdUser { get; set; }
 
-        public required string FoodName { get; set; }
+        public string FoodName { get; set; }
         public float ServingSize { get; set; }
         public float Proteins { get; set; }
         public float Carbs { get; set; }
@@ -21,6 +21,6 @@ namespace macroAPI.Models
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public required ICollection<Entry> Entry { get; set; }
+        public ICollection<Entry> Entry { get; set; }
     }
 }
