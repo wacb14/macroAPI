@@ -3,11 +3,10 @@ using macroAPI.Models;
 
 namespace macroAPI.DTO
 {
-    public class MappingProfile : Profile
+    public class DTOMappingProfile : Profile
     {
-        public MappingProfile()
+        public DTOMappingProfile()
         {
-            //-- DTOs
             CreateMap<User, UserDTO>();
             CreateMap<UserDTO, User>();
         }

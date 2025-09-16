@@ -14,7 +14,7 @@ var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 var builder = WebApplication.CreateBuilder(args);
 
 //-- Setting up AutoMapper
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.AddAutoMapper(typeof(DTOMappingProfile));
 
 //-- Injecting interfaces
 builder.Services.AddTransient<IUserDS, UserDS>();
