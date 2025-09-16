@@ -1,7 +1,7 @@
 using macroAPI.Models;
-using macroAPI.Services.Interfaces;
+using macroAPI.DataServices.Interfaces;
 
-namespace macroAPI.Services
+namespace macroAPI.DataServices
 {
     public class UserDS(GeneralContext generalContext) : IUserDS
     {

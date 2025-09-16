@@ -9,7 +9,7 @@ namespace macroAPI.Models
         public long IdUserProfile { get; set; }
 
         [ForeignKey("UserId")]
-        public User User { get; set; }
+        public required User User { get; set; }
         public long UserId { get; set; }
 
         public bool Gender { get; set; }

@@ -1,7 +1,10 @@
 using macroAPI.Models;
-using macroAPI.Services;
-using macroAPI.Services.Interfaces;
+using macroAPI.DataServices;
+using macroAPI.DataServices.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using macroAPI.DTO;
+using macroAPI.BusinessServices.Interfaces;
+using macroAPI.BusinessServices;
 
 var dbName = new ConfigurationBuilder().AddJsonFile("appsettings.Development.json").Build().GetSection("MacroDB")["dbName"];
 var user = new ConfigurationBuilder().AddJsonFile("appsettings.Development.json").Build().GetSection("MacroDB")["user"];
@@ -10,8 +13,12 @@ var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 
 var builder = WebApplication.CreateBuilder(args);
 
+//-- Setting up AutoMapper
+builder.Services.AddAutoMapper(typeof(MappingProfile));
+
 //-- Injecting interfaces
 builder.Services.AddTransient<IUserDS, UserDS>();
+builder.Services.AddTransient<IUserBS, UserBS>();
 
 //-- Setting up swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -32,7 +39,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 
-//--Setting up DB
+//-- Setting up DB
 var connectionString = "server=localhost;database=" + dbName + ";user=" + user + ";password=" + password;
 builder.Services.AddDbContext<GeneralContext>(
     DbContextOptions => DbContextOptions

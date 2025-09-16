@@ -1,21 +1,21 @@
-using macroAPI.Models;
-using macroAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using macroAPI.BusinessServices.Interfaces;
+using macroAPI.DTO;
 
 namespace macroAPI.Controllers
 {
     [Route("api/[controller]")]
     [EnableCors("_myAllowSpecificOrigins")]
     [ApiController]
-    public class UserController(IUserDS userDS) : ControllerBase
+    public class UserController(IUserBS userBS) : ControllerBase
     {
-        private IUserDS _UserDS = userDS;
+        private IUserBS _userBS = userBS;
 
         [HttpGet("[action]")]
-        public List<User> GetAll()
+        public List<UserDTO> GetAll()
         {
-            return _UserDS.GetAll();
+            return _userBS.GetAll();
         }
     }
 }

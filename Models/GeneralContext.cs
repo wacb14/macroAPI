@@ -4,10 +4,10 @@ namespace macroAPI.Models
 {
     public class GeneralContext(DbContextOptions<GeneralContext> options) : DbContext(options)
     {
-        public DbSet<User> User { get; set; }
-        public DbSet<UserProfile> UserProfile { get; set; }
-        public DbSet<Food> Food { get; set; }
-        public new DbSet<Entry> Entry { get; set; }
+        public required DbSet<User> User { get; set; }
+        public required DbSet<UserProfile> UserProfile { get; set; }
+        public required DbSet<Food> Food { get; set; }
+        public new required DbSet<Entry> Entry { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

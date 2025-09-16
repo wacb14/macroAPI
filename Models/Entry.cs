@@ -9,11 +9,11 @@ namespace macroAPI.Models
         public long IdEntry { get; set; }
 
         [ForeignKey("IdFood")]
-        public Food Food { get; set; }
+        public required Food Food { get; set; }
         public long IdFood { get; set; }
 
         [ForeignKey("IdUser")]
-        public User User { get; set; }
+        public required User User { get; set; }
         public long IdUser { get; set; }
 
         public float ServingSize { get; set; }

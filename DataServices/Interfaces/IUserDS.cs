@@ -1,6 +1,6 @@
 using macroAPI.Models;
 
-namespace macroAPI.Services.Interfaces
+namespace macroAPI.DataServices.Interfaces
 {
     public interface IUserDS
     {
