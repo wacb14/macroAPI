@@ -9,6 +9,8 @@ namespace macroAPI.DTO
         {
             CreateMap<User, UserDTO>();
             CreateMap<UserDTO, User>();
+            CreateMap<User, CreateUserDTO>();
+            CreateMap<CreateUserDTO, User>();
         }
     }
 }
